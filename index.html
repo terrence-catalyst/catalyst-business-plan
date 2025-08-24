@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Catalyst MVP Labs - Business Plan\1
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1B365D">
+<meta property="og:title" content="Catalyst MVP Labs - Business Plan">
+<meta property="og:description" content="The World's First No-Code MVP Marketplace — business plan.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="color-scheme" content="light">
+<style>
+  :root{
+    --primary:#1B365D;--orange:#FF6B35;--light:#F8F9FA;--mid:#6C757D;--dark:#343A40;--white:#fff;--green:#28A745;
+    --grad:linear-gradient(135deg,var(--primary) 0%,#2C5282 100%);--shadow:0 8px 32px rgba(0,0,0,.08)
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;line-height:1.6;color:var(--dark);background:var(--light)}
+  .header{position:sticky;top:0;z-index:1000;background:var(--grad);color:var(--white);text-align:center;padding:2rem 1rem;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+  .header h1{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:800;text-shadow:2px 2px 4px rgba(0,0,0,.3);letter-spacing:.5px}
+  .subtitle{opacity:.9;font-weight:300}
+
+  /* Menu button */
+  .nav-toggle{position:fixed;top:16px;left:16px;z-index:1100;background:var(--orange);color:#fff;border:0;padding:.65rem .9rem;border-radius:.6rem;cursor:pointer;font-weight:700;
+    box-shadow:0 4px 12px rgba(0,0,0,.2);transition:transform .2s ease}
+  .nav-toggle:hover{transform:translateY(-2px)}
+  .nav-toggle:focus{outline:2px solid #fff;outline-offset:2px}
+
+  /* Sidebar */
+  .sidebar{position:fixed;inset:0 auto 0 0;width:min(350px,90vw);background:#fff;box-shadow:4px 0 20px rgba(0,0,0,.1);border-right:3px solid var(--orange);
+    transform:translateX(-100%);transition:transform .25s ease;z-index:1050;overflow:auto}
+  body.sidebar-open .sidebar{transform:translateX(0)}
+  .sidebar-header{background:var(--grad);color:#fff;padding:1rem 1.25rem}
+  .sidebar-header h2{font-size:1.1rem}
+  .toc{padding:.5rem 0}
+  .toc ul{list-style:none}
+  .toc a{display:block;padding:.55rem 1.25rem;text-decoration:none;color:var(--dark);border-left:4px solid transparent;font-weight:600}
+  .toc a:hover,.toc a.active{background:var(--light);color:var(--primary);border-left-color:var(--orange)}
+  .toc .lvl-3 a{padding-left:1.75rem;font-weight:500}
+  .toc .lvl-4 a{padding-left:2.5rem;font-weight:500;color:#222}
+  .toc .count{display:inline-block;width:2rem;color:var(--orange);font-weight:800}
+
+  /* Overlay */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:.2s ease;z-index:1040}
+  body.sidebar-open .overlay{opacity:1;visibility:visible}
+
+  /* Main */
+  .main{max-width:1200px;margin:0 auto;padding:2rem 1rem}
+  .container{background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:clamp(1rem,2vw,2rem)}
+  @media (min-width:1024px){
+    body.sidebar-open .main{margin-left:340px;transition:margin-left .25s ease}
+  }
+
+  /* Sections */
+  .section{margin-bottom:2rem;padding:1.25rem;border-left:5px solid var(--orange);border-radius:12px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.04)}
+  .section h2{color:var(--primary);font-size:clamp(1.4rem,2.4vw,2rem);margin-bottom:1rem;border-bottom:3px solid var(--orange);padding-bottom:.3rem}
+  .section h3{color:var(--primary);font-size:1.2rem;margin:1rem 0 .5rem;font-weight:700}
+  .section h4{color:#222;font-size:1.05rem;margin:.75rem 0 .35rem}
+  .section p{margin:.5rem 0}
+  .section :is(h2,h3,h4){scroll-margin-top:100px}
+
+  /* Cards / grids */
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:1rem 0}
+  .stat-card{background:#fff;padding:1rem;border-radius:10px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.06);border-top:4px solid var(--orange)}
+  .stat-value{font-size:1.6rem;font-weight:800;color:var(--primary);display:block}
+  .stat-label{font-size:.9rem;color:var(--mid);margin-top:.35rem}
+
+  /* Highlights */
+  .highlight{background:linear-gradient(135deg,var(--light) 0%,#E3F2FD 100%);border:2px solid var(--orange);border-radius:10px;padding:1rem;margin:1rem 0}
+  .financial-highlight{background:linear-gradient(135deg,#E8F5E8 0%,#F1F8E9 100%);border:2px solid var(--green);border-radius:10px;padding:1rem;margin:1rem 0}
+
+  /* Tables */
+  .table-container{overflow-x:auto;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+  th{background:var(--grad);color:#fff;padding:.75rem;text-align:left}
+  td{padding:.75rem;border-bottom:1px solid #E9ECEF}
+  tr:hover{background:var(--light)}
+
+  /* Back to top */
+  .back-to-top{
+    position:fixed;right:16px;bottom:20px;width:46px;height:46px;border-radius:9999px;border:0;background:var(--primary);color:#fff;
+    font-size:20px;line-height:46px;text-align:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);
+    opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:1200
+  }
+  .back-to-top.show{opacity:1;transform:none;pointer-events:auto}
+  .back-to-top:focus{outline:3px solid #fff;outline-offset:2px}
+
+  /* Responsive tweaks */
+  @media (max-width:768px){
+    .header{padding:1.2rem .8rem}
+    .nav-toggle{top:12px;left:12px}
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto}
+    .sidebar,.main,.back-to-top{transition:none}
+  }
+</style>
+</head>
+<body>
+<button class="nav-toggle" id="menuBtn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">📋 Menu</button>
+<div class="overlay" id="overlay"></div>
+
+<nav class="sidebar" id="sidebar" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
+  <div class="sidebar-header"><h2 id="tocTitle">Table of Contents</h2></div>
+  <nav class="toc" aria-label="Sections">
+    <!-- Auto-generated nested TOC goes here -->
+    <ul class="toc-list" id="tocList"></ul>
+  </nav>
+</nav>
+
+<header class="header">
+  <h1>CATALYST MVP LABS</h1>
+  <div class="subtitle">The World's First No-Code MVP Marketplace</div>
+</header>
+
+<main class="main">
+  <div class="container">
+
+    <!-- Executive Summary -->
+    <section id="executive-summary" class="section">
+      <h2>Executive Summary</h2>
+
+      <div class="highlight">
+        <h3>Company Overview</h3>
+        <p>Catalyst MVP Labs is the world's first comprehensive marketplace of professionally branded, ready-to-launch no-code MVPs that transforms entrepreneurs into profitable business owners within 30 days. Built on advanced no-code platforms including Lovable.dev, Replit, Bolt, and Cursor, our marketplace offers complete business solutions with professional branding, cybersecurity validation, exclusive territorial licensing, and ongoing support through private company communities.</p>
+      </div>
+
+      <h3>Revolutionary Business Model</h3>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-value">$1,997</span><div class="stat-label">Setup Fee</div></div>
+        <div class="stat-card"><span class="stat-value">$597</span><div class="stat-label">Monthly Licensing</div></div>
+        <div class="stat-card"><span class="stat-value">30 Days</span><div class="stat-label">Launch Guarantee</div></div>
+        <div class="stat-card"><span class="stat-value">50+</span><div class="stat-label">Ready-to-Launch MVPs</div></div>
+      </div>
+
+      <h3>Core Offerings</h3>
+      <ul>
+        <li><strong>Pre-Built MVP Marketplace:</strong> 50+ ready-to-launch business applications</li>
+        <li><strong>Professional Branding Service:</strong> Complete brand identity and customization</li>
+        <li><strong>30-Day Launch Guarantee:</strong> From selection to revenue generation</li>
+        <li><strong>Exclusive Licensing Options:</strong> Territory and industry protection</li>
+        <li><strong>Complete Support Ecosystem:</strong> Hosting, maintenance, cybersecurity, private communities</li>
+      </ul>
+
+      <!-- CONSISTENT: Year 1 Profit = $450K -->
+      <div class="financial-highlight">
+        <h3>Financial Targets (Bootstrap Model)</h3>
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-value">$450K</span><div class="stat-label">Year 1 Net Profit</div></div>
+          <div class="stat-card"><span class="stat-value">73%</span><div class="stat-label">Target Net Margin</div></div>
+          <div class="stat-card"><span class="stat-value">Customer-Funded</span><div class="stat-label">Growth Model</div></div>
+        </div>
+      </div>
+
+      <h3>Bootstrap Execution Strategy</h3>
+      <ul>
+        <li><strong>Team Structure:</strong> 3-person founding team with complementary expertise</li>
+        <li><strong>Initial Investment:</strong> $2,000–$3,000 one-time setup costs</li>
+        <li><strong>Monthly Operating Budget:</strong> $500–$1,000 (ultra-lean operations)</li>
+        <li><strong>Revenue Model:</strong> Immediate profitability from first customer</li>
+        <li><strong>Growth Strategy:</strong> Organic growth through reinvestment of profits</li>
+      </ul>
+    </section>
+
+    <!-- Company Description -->
+    <section id="company-description" class="section">
+      <h2>Company Description</h2>
+      <div class="highlight">
+        <h3>Mission Statement</h3>
+        <p>"To democratize entrepreneurship by providing professionally branded, ready-to-launch business solutions that transform ideas into profitable ventures within 30 days, empowering entrepreneurs worldwide to achieve financial freedom through proven no-code technologies."</p>
+      </div>
+      <div class="highlight">
+        <h3>Vision Statement</h3>
+        <p>"To become the world's definitive marketplace for no-code business solutions, creating a global ecosystem where any entrepreneur can launch, scale, and succeed with professional-quality applications and comprehensive support systems."</p>
+      </div>
+      <h3>Core Values</h3>
+      <h4>Innovation Through Simplicity</h4>
+      <ul>
+        <li>Leverage advanced no-code platforms to deliver enterprise-quality solutions</li>
+        <li>Eliminate complexity barriers that prevent entrepreneurial success</li>
+        <li>Continuous innovation in service delivery and customer experience</li>
+        <li>Systematic approach to business model validation and optimization</li>
+      </ul>
+      <h4>Customer Success Focus</h4>
+      <ul>
+        <li>Customer success is our primary measure of business success</li>
+        <li>Proactive support and guidance throughout customer journey</li>
+        <li>Community-driven learning and networking opportunities</li>
+        <li>Long-term partnership approach rather than transactional relationships</li>
+      </ul>
+      <h3>Legal Structure and Ownership</h3>
+      <ul>
+        <li><strong>Business Entity:</strong> Delaware LLC</li>
+        <li><strong>Ownership Structure:</strong> Equal 33.33% among 3 founding members</li>
+        <li><strong>Management Structure:</strong> Member-managed with defined roles</li>
+        <li><strong>Tax Election:</strong> S-Corporation tax election</li>
+      </ul>
+      <h3>Founding Team Equity Distribution</h3>
+      <ul>
+        <li><strong>Technical Lead (Terrence):</strong> 33.33% - No-code development and platform expertise</li>
+        <li><strong>Business Operations Lead:</strong> 33.33% - Sales, marketing, and customer success</li>
+        <li><strong>Marketing and Community Lead:</strong> 33.33% - Content, branding, and community management</li>
+      </ul>
+    </section>
+
+    <!-- Market Analysis -->
+    <section id="market-analysis" class="section">
+      <h2>Market Analysis</h2>
+      <h3>Industry Overview</h3>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-value">$28.75B</span><div class="stat-label">2024 No-Code Market Size</div></div>
+        <div class="stat-card"><span class="stat-value">$187B</span><div class="stat-label">2030 Projected Size</div></div>
+        <div class="stat-card"><span class="stat-value">31%</span><div class="stat-label">Annual Growth Rate</div></div>
+        <div class="stat-card"><span class="stat-value">$2.1B</span><div class="stat-label">TAM</div></div>
+      </div>
+      <h3>Market Opportunity</h3>
+      <ul>
+        <li><strong>Total Addressable Market:</strong> $2.1B</li>
+        <li><strong>Serviceable Obtainable Market:</strong> $84M</li>
+        <li><strong>Market Position:</strong> First-mover advantage with no direct competitors</li>
+        <li><strong>Growth Rate:</strong> 23% annually with accelerating no-code adoption</li>
+      </ul>
+      <h3>Target Market Segmentation</h3>
+      <h4>Primary Target Segment: Serial Entrepreneurs</h4>
+      <div class="highlight">
+        <ul>
+          <li>Age: 28–45</li><li>Experience: 2+ ventures</li><li>Income: $75K–$250K</li><li>Geos: US, CA, UK, AU</li><li>Education: Business/technical</li>
+        </ul>
+      </div>
+      <h4>Secondary Target Segment: Corporate Innovation Teams</h4>
+      <ul>
+        <li>Company Size: $10M–$1B revenue</li>
+        <li>Industries: Tech, financial services, healthcare, professional services</li>
+        <li>Budget: $50K–$500K</li>
+        <li>DMs: Innovation directors, CTOs, strategy leaders</li>
+      </ul>
+      <h3>Competitive Landscape Analysis</h3>
+      <div class="highlight">
+        <h4>Direct Competitors: NONE</h4>
+        <p>No comprehensive marketplace exists for ready-to-launch, professionally branded no-code MVPs. This is a <strong>Category Creation</strong> opportunity.</p>
+      </div>
+      <h4>Indirect Competitor Categories</h4>
+      <ul>
+        <li><strong>No-Code Platforms:</strong> Bubble, Webflow (DIY, no business support)</li>
+        <li><strong>Custom Dev Agencies:</strong> $50K–$200K, 6–18 months</li>
+        <li><strong>Template Marketplaces:</strong> ThemeForest, Creative Market (no branding/support)</li>
+      </ul>
+    </section>
+
+    <!-- Products & Services -->
+    <section id="products-services" class="section">
+      <h2>Products & Services</h2>
+      <h3>Core Product Offering: No-Code MVP Marketplace</h3>
+      <h4>Comprehensive MVP Catalog (50+ MVPs)</h4>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Category</th><th>Count</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td>SaaS & Productivity</td><td>15 MVPs</td><td>PM, CRM, Time Tracking</td></tr>
+            <tr><td>E-commerce & Retail</td><td>12 MVPs</td><td>Store, Subscription, Marketplace</td></tr>
+            <tr><td>Service-Based</td><td>10 MVPs</td><td>Consulting, Coaching</td></tr>
+            <tr><td>Education & Training</td><td>8 MVPs</td><td>LMS, Courses, Training Portal</td></tr>
+            <tr><td>Community & Social</td><td>5 MVPs</td><td>Social, Forum, Events</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Service Delivery Framework</h3>
+      <h4>Professional Branding & Customization</h4>
+      <ul>
+        <li><strong>Brand Identity:</strong> Logo, palette, typography, guidelines</li>
+        <li><strong>App Customization:</strong> UI/UX + content + config</li>
+        <li><strong>QA Process:</strong> Testing, security validation, performance</li>
+      </ul>
+      <h4>Cybersecurity Validation & Monitoring</h4>
+      <ul>
+        <li><strong>Testing:</strong> Vuln scanning, pen-test, code review</li>
+        <li><strong>Monitoring:</strong> 24/7 monitoring & incident response</li>
+        <li><strong>Controls:</strong> Encryption, access, backups, audit logs</li>
+      </ul>
+
+      <h3>Premium Service Offerings</h3>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-value">$15K–$20K</span><div class="stat-label">Territory Exclusivity</div></div>
+        <div class="stat-card"><span class="stat-value">$15K–$20K</span><div class="stat-label">Industry Exclusivity</div></div>
+        <div class="stat-card"><span class="stat-value">$100K</span><div class="stat-label">Enterprise Buyout</div></div>
+        <div class="stat-card"><span class="stat-value">$497–$997</span><div class="stat-label">AI Growth Club</div></div>
+      </div>
+
+      <h3>Standard 30-Day Delivery Process</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Week</th><th>Phase</th><th>Key Activities</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Discovery & Planning</td><td>Consultation, brand discovery, tech plan</td></tr>
+            <tr><td>2</td><td>Build & Customize</td><td>Core app build, brand integration</td></tr>
+            <tr><td>3</td><td>Test & Security</td><td>QA, cybersecurity validation</td></tr>
+            <tr><td>4</td><td>Launch & Train</td><td>Final testing, hosting, client training</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Revenue Model -->
+    <section id="revenue-model" class="section">
+      <h2>Revenue Model & Pricing Strategy</h2>
+      <h3>Bootstrap Revenue Architecture</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Revenue Stream</th><th>Price</th><th>Gross Margin</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>Setup & Branding</td><td>$1,997</td><td>85%</td><td>One-time MVP selection, branding, customization</td></tr>
+            <tr><td>Monthly Licensing</td><td>$597/mo</td><td>95%</td><td>Platform access, hosting, basic support</td></tr>
+            <tr><td>Cybersecurity</td><td>$105/mo</td><td>90%</td><td>Security monitoring & compliance</td></tr>
+            <tr><td>Exclusive Licensing</td><td>$15K–$30K/yr</td><td>97%</td><td>Territory or industry exclusivity</td></tr>
+            <tr><td>Enterprise Buyout</td><td>$100K</td><td>90%</td><td>Complete ownership transfer</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Removed prior revenue total table ($946,495). Keep clear Year 1 profit target. -->
+      <div class="financial-highlight">
+        <h4>Year 1 Financial Target</h4>
+        <p><strong>Net Profit:</strong> <strong>$450,000</strong> (consistent target across plan).</p>
+      </div>
+
+      <h3>Customer Acquisition Economics</h3>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-value">$200</span><div class="stat-label">Year 1 CAC</div></div>
+        <div class="stat-card"><span class="stat-value">$22,500</span><div class="stat-label">Year 1 CLV</div></div>
+        <div class="stat-card"><span class="stat-value">112:1</span><div class="stat-label">CLV/CAC</div></div>
+        <div class="stat-card"><span class="stat-value">0.3</span><div class="stat-label">Payback Months</div></div>
+      </div>
+    </section>
+
+    <!-- Marketing Strategy -->
+    <section id="marketing-strategy" class="section">
+      <h2>Marketing & Customer Acquisition Strategy</h2>
+      <h3>Bootstrap Marketing Philosophy</h3>
+      <div class="highlight">
+        <h4>Organic-First Approach</h4>
+        <ul>
+          <li><strong>Content-Led:</strong> Educational no-code entrepreneurship content</li>
+          <li><strong>Thought Leadership:</strong> Founders as recognized experts</li>
+          <li><strong>Community:</strong> Active entrepreneur communities</li>
+          <li><strong>Network:</strong> Leverage relationships</li>
+        </ul>
+      </div>
+
+      <h3>Phase 1: Foundation Marketing (Months 1–6)</h3>
+      <h4>Content Marketing</h4>
+      <ul>
+        <li><strong>Blog:</strong> 3 posts/week</li>
+        <li><strong>Video:</strong> Weekly YouTube builds</li>
+        <li><strong>Podcast:</strong> “No-Code Entrepreneur”</li>
+        <li><strong>Social:</strong> Daily on LinkedIn, X, YouTube, TikTok</li>
+      </ul>
+
+      <h4>Network & Community</h4>
+      <ul>
+        <li>Systematic outreach</li><li>Communities participation</li><li>Partner with coaches/accelerators</li><li>Talks & workshops</li>
+      </ul>
+
+      <h3>Customer Acquisition Targets</h3>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-value">5–10</span><div class="stat-label">Month 1–2 Customers</div></div>
+        <div class="stat-card"><span class="stat-value">15–25</span><div class="stat-label">Month 3–4 Customers</div></div>
+        <div class="stat-card"><span class="stat-value">30–40</span><div class="stat-label">Month 5–6 Customers</div></div>
+        <div class="stat-card"><span class="stat-value">75</span><div class="stat-label">Year 1 Target</div></div>
+      </div>
+
+      <h3>Marketing Budget & ROI</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Category</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr></thead>
+          <tbody>
+            <tr><td>Content Creation</td><td>$12,000</td><td>$24,000</td><td>$60,000</td></tr>
+            <tr><td>Paid Advertising</td><td>$6,000</td><td>$18,000</td><td>$48,000</td></tr>
+            <tr><td>Events & Networking</td><td>$3,000</td><td>$8,000</td><td>$20,000</td></tr>
+            <tr><td>Tools & Software</td><td>$3,600</td><td>$10,000</td><td>$22,000</td></tr>
+            <tr><td><strong>Total Budget</strong></td><td><strong>$24,600</strong></td><td><strong>$60,000</strong></td><td><strong>$150,000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Operations -->
+    <section id="operations" class="section">
+      <h2>Operations & Service Delivery</h2>
+      <h3>Bootstrap Operational Framework</h3>
+      <div class="highlight">
+        <h4>3-Person Team Optimization</h4>
+        <ul>
+          <li><strong>Role Specialization</strong> with cross-training</li>
+          <li><strong>Process Docs</strong> for knowledge sharing</li>
+          <li><strong>Integrated Tooling</strong> to reduce friction</li>
+          <li><strong>Clear Metrics</strong> & accountability</li>
+        </ul>
+      </div>
+
+      <h3>Team Structure & Responsibilities</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Role</th><th>Ownership</th><th>Primary Responsibilities</th><th>Key Tools</th></tr></thead>
+          <tbody>
+            <tr><td>Technical Lead (Terrence)</td><td>33.33%</td><td>MVP Dev, Customization, Security</td><td>Lovable.dev, Replit, Bolt, Cursor</td></tr>
+            <tr><td>Business Ops Lead</td><td>33.33%</td><td>Acquisition, Success, Finance</td><td>HubSpot, Calendly, QuickBooks</td></tr>
+            <tr><td>Marketing & Community Lead</td><td>33.33%</td><td>Content, Community, Support</td><td>WordPress, Canva, Discord</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Core Operational Processes</h3>
+      <h4>MVP Development (5-Day Cycle)</h4>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Day</th><th>Activity</th><th>Deliverables</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Research & Planning</td><td>Market analysis, feature definition</td></tr>
+            <tr><td>2–3</td><td>Build</td><td>Core app, integrations</td></tr>
+            <tr><td>4</td><td>QA</td><td>Testing, security validation</td></tr>
+            <tr><td>5</td><td>Catalog Integration</td><td>Marketplace demo, materials</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Quality Assurance & Standards</h3>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-value">95%</span><div class="stat-label">On-Time Delivery</div></div>
+        <div class="stat-card"><span class="stat-value">98%</span><div class="stat-label">Customer Satisfaction</div></div>
+        <div class="stat-card"><span class="stat-value">92%</span><div class="stat-label">First-Time Approval</div></div>
+        <div class="stat-card"><span class="stat-value">99.9%</span><div class="stat-label">Uptime</div></div>
+      </div>
+
+      <h3>Technology Infrastructure</h3>
+      <h4>No-Code Platforms</h4>
+      <ul>
+        <li><strong>Lovable.dev</strong> • <strong>Replit</strong> • <strong>Bolt</strong> • <strong>Cursor</strong></li>
+        <li>Supporting: Bubble, Webflow, Airtable, Zapier</li>
+      </ul>
+      <h4>Business Systems</h4>
+      <ul>
+        <li><strong>CRM:</strong> HubSpot / Pipedrive</li>
+        <li><strong>PM:</strong> Asana / Notion</li>
+        <li><strong>Finance:</strong> QuickBooks</li>
+        <li><strong>Comms:</strong> Slack</li>
+      </ul>
+    </section>
+
+    <!-- Financial Projections -->
+    <section id="financial-projections" class="section">
+      <h2>Financial Projections & Analysis</h2>
+      <h3>Bootstrap Financial Model Overview</h3>
+      <div class="financial-highlight">
+        <h4>Key Financial Advantages</h4>
+        <ul>
+          <li><strong>Immediate Profitability</strong> from first customer</li>
+          <li><strong>High Net Margins</strong> (target 70–85%)</li>
+          <li><strong>No Debt/Equity Dilution</strong></li>
+          <li><strong>Customer-Funded Growth</strong></li>
+        </ul>
+      </div>
+
+      <h3>3-Year Financial Performance</h3>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-value">$450K</span><div class="stat-label">Year 1 Net Profit</div></div>
+        <div class="stat-card"><span class="stat-value">$2.46M</span><div class="stat-label">Year 2 Net Profit</div></div>
+        <div class="stat-card"><span class="stat-value">$4.51M</span><div class="stat-label">Year 3 Net Profit</div></div>
+        <div class="stat-card"><span class="stat-value">$7.42M</span><div class="stat-label">Total 3-Year Wealth Creation</div></div>
+      </div>
+
+      <h3>Per-Person Distribution (Equal Thirds)</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Year</th><th>Total Net Profit</th><th>Per-Person Distribution</th></tr></thead>
+          <tbody>
+            <tr><td>Year 1</td><td>$450,000</td><td>$150,000</td></tr>
+            <tr><td>Year 2</td><td>$2,456,190</td><td>$818,730</td></tr>
+            <tr><td>Year 3</td><td>$4,513,050</td><td>$1,504,350</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>$7,419,240</strong></td><td><strong>$2,473,080</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Customer Economics</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Customer Type</th><th>Monthly Revenue</th><th>Avg Retention</th><th>Total CLV</th></tr></thead>
+          <tbody>
+            <tr><td>Standard</td><td>$702</td><td>24 months</td><td>$18,845</td></tr>
+            <tr><td>Exclusive Licensing</td><td>$2,159</td><td>36 months</td><td>$79,721</td></tr>
+            <tr><td>Enterprise Buyout</td><td>$747</td><td>24 months</td><td>$117,928</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Break-Even</h3>
+      <div class="highlight">
+        <ul>
+          <li><strong>Monthly Break-Even:</strong> $6,250 (≈ 2–3 customers)</li>
+          <li><strong>Customer Payback:</strong> ~0.3 months</li>
+        </ul>
+      </div>
+
+      <h3>Exit Strategy & Valuation</h3>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-value">$28M–$52M</span><div class="stat-label">Revenue Multiple</div></div>
+        <div class="stat-card"><span class="stat-value">$22M–$45M</span><div class="stat-label">Profit Multiple</div></div>
+        <div class="stat-card"><span class="stat-value">8–15×</span><div class="stat-label">SaaS Multiple</div></div>
+        <div class="stat-card"><span class="stat-value">5–10×</span><div class="stat-label">Services Multiple</div></div>
+      </div>
+    </section>
+
+    <!-- Risk Analysis -->
+    <section id="risk-analysis" class="section">
+      <h2>Risk Analysis & Mitigation</h2>
+      <h3>Bootstrap Risk Management</h3>
+      <div class="highlight">
+        <h4>Advantages</h4>
+        <ul>
+          <li><strong>Agility</strong> & fast response</li>
+          <li><strong>Direct Control</strong> over risks</li>
+          <li><strong>Customer Proximity</strong> for early signals</li>
+          <li><strong>Cash Flow</strong> flexibility</li>
+        </ul>
+      </div>
+
+      <h3>Primary Risk Categories</h3>
+      <h4>Technology & Platform</h4>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Risk</th><th>Probability</th><th>Impact</th><th>Mitigation</th></tr></thead>
+          <tbody>
+            <tr><td>No-Code Dependency</td><td>Medium</td><td>High</td><td>Diversify platforms (4+)</td></tr>
+            <tr><td>Obsolescence</td><td>Low</td><td>Medium</td><td>Continuous learning</td></tr>
+            <tr><td>Security Vulnerabilities</td><td>Low</td><td>High</td><td>Testing & monitoring</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Market & Competitive</h4>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Risk</th><th>Probability</th><th>Impact</th><th>Mitigation</th></tr></thead>
+          <tbody>
+            <tr><td>Market Saturation</td><td>Medium</td><td>Medium</td><td>First-mover & network effects</td></tr>
+            <tr><td>Downturn</td><td>Medium</td><td>Medium</td><td>Value positioning</td></tr>
+            <tr><td>Large Entrant</td><td>Medium</td><td>High</td><td>Category leadership</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Operational</h4>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Risk</th><th>Probability</th><th>Impact</th><th>Mitigation</th></tr></thead>
+          <tbody>
+            <tr><td>Key Person Risk</td><td>Medium</td><td>High</td><td>Cross-training & docs</td></tr>
+            <tr><td>Service Quality</td><td>Low</td><td>High</td><td>QA protocols</td></tr>
+            <tr><td>Capacity</td><td>Medium</td><td>Medium</td><td>Scalable systems, hiring</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Growth Strategy -->
+    <section id="growth-strategy" class="section">
+      <h2>Growth Strategy & Expansion</h2>
+      <h3>Bootstrap Growth Framework</h3>
+      <div class="highlight">
+        <h4>Sustainable Growth</h4>
+        <ul>
+          <li><strong>Customer-Funded Expansion</strong></li>
+          <li><strong>Reinvest 25% of Profits</strong></li>
+          <li><strong>Demand-Driven Expansion</strong></li>
+          <li><strong>Quality-First Scaling</strong></li>
+        </ul>
+      </div>
+
+      <h3>3-Phase Growth</h3>
+      <h4>Phase 1: Foundation (Months 1–12)</h4>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Focus Area</th><th>Target</th><th>Key Initiatives</th></tr></thead>
+          <tbody>
+            <tr><td>Customer Acquisition</td><td>75 customers</td><td>Content + network</td></tr>
+            <tr><td>Profit Achievement</td><td>$450K</td><td>Service delivery optimization</td></tr>
+            <tr><td>Market Recognition</td><td>Thought leadership</td><td>Speaking, content, awards</td></tr>
+            <tr><td>Service Excellence</td><td>98% satisfaction</td><td>Quality systems, success</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Phase 2: Leadership (Months 13–24)</h4>
+      <ul>
+        <li>International: CA, UK, AU entry</li>
+        <li>Premium services & partnerships</li>
+        <li>Category leadership</li>
+      </ul>
+
+      <h4>Phase 3: Dominance (Months 25–36)</h4>
+      <ul>
+        <li>Defensible market share</li>
+        <li>Service innovation</li>
+        <li>Strategic exit options</li>
+      </ul>
+
+      <h3>International Expansion</h3>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-value">15%</span><div class="stat-label">Year 2 Intl %</div></div>
+        <div class="stat-card"><span class="stat-value">35%</span><div class="stat-label">Year 3 Intl %</div></div>
+        <div class="stat-card"><span class="stat-value">4</span><div class="stat-label">Target Countries</div></div>
+        <div class="stat-card"><span class="stat-value">$420M</span><div class="stat-label">International SAM</div></div>
+      </div>
+
+      <h3>Growth Investment (25% of Profits)</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Category</th><th>Year 2 (25%)</th><th>Year 3 (25%)</th></tr></thead>
+          <tbody>
+            <tr><td>Tech Development</td><td>$246K</td><td>$452K</td></tr>
+            <tr><td>Marketing Expansion</td><td>$184K</td><td>$339K</td></tr>
+            <tr><td>Team Development</td><td>$123K</td><td>$226K</td></tr>
+            <tr><td>Infrastructure</td><td>$61K</td><td>$113K</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>$614K</strong></td><td><strong>$1.13M</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Implementation -->
+    <section id="implementation" class="section">
+      <h2>Implementation Timeline</h2>
+      <h3>Bootstrap Launch Strategy</h3>
+
+      <h4>Pre-Launch (Months −2 to 0)</h4>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Timeline</th><th>Phase</th><th>Key Activities</th><th>Deliverables</th></tr></thead>
+          <tbody>
+            <tr><td>Month −2</td><td>Foundation Setup</td><td>Business, legal, tech infra</td><td>LLC, accounts, hosting</td></tr>
+            <tr><td>Month −1</td><td>MVP Development</td><td>Core MVPs, catalog, systems</td><td>First 10 MVPs, website, onboarding</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Launch (Months 1–3)</h4>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Month</th><th>Focus</th><th>Customer Target</th><th>Revenue Target</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Soft Launch</td><td>5–10</td><td>$15K–$30K</td></tr>
+            <tr><td>2</td><td>Public Launch</td><td>10–20</td><td>$30K–$60K</td></tr>
+            <tr><td>3</td><td>Acceleration</td><td>15–30</td><td>$50K–$90K</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Year 1 Milestones</h3>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-value">Q1</span><div class="stat-label">Launch & 25 customers</div></div>
+        <div class="stat-card"><span class="stat-value">Q2</span><div class="stat-label">Market Establishment (40)</div></div>
+        <div class="stat-card"><span class="stat-value">Q3</span><div class="stat-label">Service Excellence (60)</div></div>
+        <div class="stat-card"><span class="stat-value">Q4</span><div class="stat-label">Scale Prep (75)</div></div>
+      </div>
+
+      <h3>Success Metrics</h3>
+      <h4>Monthly Indicators</h4>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Category</th><th>Indicators</th><th>Target</th></tr></thead>
+          <tbody>
+            <tr><td>Customers</td><td>New, retention, CSAT, NPS</td><td>6–7 new/mo, 85% retention, 98% CSAT</td></tr>
+            <tr><td>Financial</td><td>MRR, CAC, CLV, margins</td><td>$79K revenue, $200 CAC, $22.5K CLV</td></tr>
+            <tr><td>Operational</td><td>On-time, quality, productivity</td><td>95% on-time, 92% first-time, $315K / person</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Pre-Launch Checklist Summary</h3>
+      <div class="highlight">
+        <h4>Critical Requirements (90 Items)</h4>
+        <ul>
+          <li><strong>Legal/Business (15)</strong>: LLC, insurance, contracts, IP</li>
+          <li><strong>Technology (25)</strong>: Platforms, hosting, security, monitoring</li>
+          <li><strong>MVPs (20)</strong>: First 10, testing, docs, catalog</li>
+          <li><strong>Marketing/Sales (15)</strong>: Site, content, leads, onboarding</li>
+          <li><strong>Ops/Quality (15)</strong>: Process docs, QA, performance</li>
+        </ul>
+      </div>
+
+      <div class="financial-highlight">
+        <h3>Implementation Investment Summary</h3>
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-value">$2K–$3K</span><div class="stat-label">Initial Setup</div></div>
+          <div class="stat-card"><span class="stat-value">$500–$1K</span><div class="stat-label">Monthly Ops</div></div>
+          <div class="stat-card"><span class="stat-value">30 Days</span><div class="stat-label">Break-Even</div></div>
+          <div class="stat-card"><span class="stat-value">$7.42M</span><div class="stat-label">3-Year Wealth Creation</div></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Back to top button -->
+<button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+(() => {
+  const body = document.body;
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const tocList = document.getElementById('tocList');
+  const backBtn = document.getElementById('backToTop');
+
+  /* ---------- Sidebar controls ---------- */
+  const openSidebar = () => { body.classList.add('sidebar-open'); menuBtn.setAttribute('aria-expanded','true'); };
+  const closeSidebar = () => { body.classList.remove('sidebar-open'); menuBtn.setAttribute('aria-expanded','false'); };
+  const toggleSidebar = () => body.classList.contains('sidebar-open') ? closeSidebar() : openSidebar();
+
+  menuBtn.addEventListener('click', toggleSidebar);
+  overlay.addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSidebar(); });
+
+  // Close when clicking outside on small screens
+  document.addEventListener('click', (e) => {
+    if (!body.classList.contains('sidebar-open')) return;
+    const clickInside = sidebar.contains(e.target) || menuBtn.contains(e.target);
+    if (!clickInside) closeSidebar();
+  });
+
+  /* ---------- Build nested TOC from h2/h3/h4 ---------- */
+  const headings = Array.from(document.querySelectorAll('.main h2, .main h3, .main h4'));
+  const slug = s => s.toLowerCase().trim()
+    .replace(/[^\w\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-');
+
+  let h2Counter = 0;
+  let lastLevel = 2;
+  const stack = [tocList]; // current UL stack
+  headings.forEach(h => {
+    const level = parseInt(h.tagName[1],10);
+    if (!h.id) h.id = slug(h.textContent);
+    // numbering for h2
+    let label = h.textContent.trim();
+    let prefix = '';
+    if (level === 2) { h2Counter++; prefix = `<span class="count">${h2Counter}</span>`; }
+
+    // create nested ULs as needed
+    while (lastLevel < level) {
+      const ul = document.createElement('ul');
+      ul.className = `lvl-${lastLevel+1}`;
+      stack[stack.length-1].lastElementChild?.appendChild(ul);
+      stack.push(ul);
+      lastLevel++;
+    }
+    while (lastLevel > level) { stack.pop(); lastLevel--; }
+
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = `#${h.id}`;
+    a.className = 'toc-link';
+    a.innerHTML = (level === 2 ? prefix : '') + label;
+    li.appendChild(a);
+    stack[stack.length-1].appendChild(li);
+  });
+
+  // TOC click (event delegation) – close on mobile
+  tocList.addEventListener('click', (e) => {
+    const a = e.target.closest('a.toc-link');
+    if (!a) return;
+    if (window.innerWidth <= 768) closeSidebar();
+  });
+
+  // Mark first link active initially
+  const firstLink = tocList.querySelector('.toc-link'); if (firstLink) firstLink.classList.add('active');
+
+  /* ---------- Active link highlight via IntersectionObserver ---------- */
+  const linkMap = new Map(Array.from(document.querySelectorAll('.toc-link')).map(a => [a.getAttribute('href').slice(1), a]));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        document.querySelectorAll('.toc-link.active').forEach(el => el.classList.remove('active'));
+        linkMap.get(id)?.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-100px 0px -60% 0px', threshold: 0.1 });
+
+  headings.forEach(h => observer.observe(h));
+
+  /* ---------- Ensure tables are wrapped (if pasted later) ---------- */
+  document.querySelectorAll('table').forEach(tbl => {
+    if (!tbl.parentElement.classList.contains('table-container')) {
+      const wrap = document.createElement('div'); wrap.className = 'table-container';
+      tbl.parentElement.insertBefore(wrap, tbl); wrap.appendChild(tbl);
+    }
+  });
+
+  /* ---------- Back to top button ---------- */
+  const revealOn = 400;
+  const setBtn = () => {
+    if (window.scrollY > revealOn) backBtn.classList.add('show');
+    else backBtn.classList.remove('show');
+  };
+  setBtn();
+  window.addEventListener('scroll', setBtn, { passive: true });
+  const toTop = () => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  };
+  backBtn.addEventListener('click', toTop);
+  backBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toTop(); }
+  });
+})();
+</script>
+</body>
+</html>
